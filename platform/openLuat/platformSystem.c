@@ -9,7 +9,7 @@
  */
 inline void *platformMemoryMalloc(size_t size)
 {
-	return luat_heap_malloc(size);
+	return malloc(size);
 }
 
 /**
@@ -19,7 +19,7 @@ inline void *platformMemoryMalloc(size_t size)
  */
 inline void platformMemoryFree(void *ptr)
 {
-	luat_heap_free(ptr);
+	free(ptr);
 }
 
 /**
@@ -34,14 +34,14 @@ inline void platformDelay(uint32_t ms)
 
 uint32_t platformUptimeMs(void)
 {
-	if (1000 == luat_mcu_hz())
+	// if (1000 == luat_mcu_hz())
 	{
 		return (uint32_t)luat_mcu_ticks();
 	}
 
-	// 已经不能提供精准的ms了
-	uint32_t tick = luat_mcu_ticks();
-	return (uint32_t)(((uint64_t)tick * 1000 + luat_mcu_hz() - 1) / luat_mcu_hz());
+	// // 已经不能提供精准的ms了
+	// uint32_t tick = luat_mcu_ticks();
+	// return (uint32_t)(((uint64_t)tick * 1000 + luat_mcu_hz() - 1) / luat_mcu_hz());
 }
 
 /**
@@ -52,7 +52,7 @@ uint32_t platformUptimeMs(void)
  */
 inline void platformPrint(char *str, uint16_t strLen)
 {
-	luat_debug_print("%.*s", strLen, str);
+	// luat_debug_print("%.*s", strLen, str);
 }
 
 /**
@@ -212,7 +212,7 @@ RyanMqttError_e platformCriticalDestroy(void *userData, platformCritical_t *plat
  */
 inline RyanMqttError_e platformCriticalEnter(void *userData, platformCritical_t *platformCritical)
 {
-	platformCritical->level = luat_rtos_entry_critical();
+	luat_task_suspend_all();
 	return RyanMqttSuccessError;
 }
 
@@ -225,6 +225,6 @@ inline RyanMqttError_e platformCriticalEnter(void *userData, platformCritical_t 
  */
 inline RyanMqttError_e platformCriticalExit(void *userData, platformCritical_t *platformCritical)
 {
-	luat_rtos_exit_critical(platformCritical->level);
+	luat_task_resume_all();
 	return RyanMqttSuccessError;
 }

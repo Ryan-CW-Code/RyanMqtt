@@ -8,10 +8,10 @@ extern "C" {
 #include <stdio.h>
 #include <stdint.h>
 #include <string.h>
-#include "luat_debug.h"
-#include "luat_malloc.h"
 #include "luat_rtos.h"
+#if defined(isOpenLuatCSDK)
 #include "luat_mcu.h"
+#endif
 
 #define platformAssert(EX) LUAT_DEBUG_ASSERT(EX)
 #define RyanMqttMemset     memset

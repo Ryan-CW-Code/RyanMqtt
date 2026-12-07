@@ -10,7 +10,6 @@ extern "C" {
 #include <string.h>
 #include <sys/time.h>
 
-#include "common_api.h"
 #include "lwip/ip4_addr.h"
 #include "lwip/opt.h"
 #include "lwip/sys.h"
